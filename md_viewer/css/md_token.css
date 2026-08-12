@@ -1,0 +1,322 @@
+ * {
+            box-sizing: border-box;
+     }
+
+       /* Scrollbary */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border: 1px solid var(--neon-blue); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+		
+      :root {
+            --bg-color: #050505;
+            --text-main: #e0e0e0;
+            --neon-blue: #00f3ff;
+            --neon-accent: #00cc00;
+            --code-bg: #111;
+        }
+		
+	body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Consolas, "Courier New", monospace; 
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);	
+			color: var(--text-main);
+        }
+
+        /* Horní část s nadpisem */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; height: 50px;
+            background-color: #000;
+            border-bottom: 2px solid var(--neon-blue);
+            display: flex; align-items: center; padding: 0 20px;
+            font-size: 1.2rem; font-weight: bold; 
+            color: var(--neon-blue);
+            text-transform: uppercase; letter-spacing: 2px; z-index: 100;
+            text-shadow: 0 0 5px var(--neon-blue);
+		    box-shadow: 0 0 10px var(--neon-blue);
+        
+		}
+
+        /* Spodní hlavní kontejner */
+        .content-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+			padding-top: 20px;
+        }
+
+        /* Panely pro obsah */
+        .panel {
+			padding: 5px;
+			padding-top: 40px;			
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .left-panel {
+            width: 5px; 
+            min-width: 5px;
+             background: #000000;
+            color: #ffffff;
+			padding-top: 40px;
+        }
+		.left-panel  a {
+            text-decoration: none;
+            font-size: 0.9em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .left-panel  a:hover {
+            color: #99ccff;
+             text-decoration: none;
+        }
+
+/* Společný základ pro všechny H2-H6 */
+:is(.toc-h1, .toc-h2, .toc-h3, .toc-h4, .toc-h5, .toc-h6) { 
+    color: var(--neon-blue); 
+    border: 1px solid transparent;
+    font-size: 1.09rem;
+    font-weight: bold;
+    transition: all 0.2s;
+    line-height: 1.6;
+    padding-block: 2px;
+}
+
+/* Společný hover pro všechny */
+:is(.toc-h1, .toc-h2, .toc-h3, .toc-h4, .toc-h5, .toc-h6):hover {
+    background: rgba(0, 243, 255, 0.1); 
+    border: 1px solid var(--neon-blue);
+    border-radius: 8px;
+    box-shadow: inset 0 0 15px var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+/* Společný active pro všechny */
+:is(.toc-h1, .toc-h2, .toc-h3, .toc-h4, .toc-h5, .toc-h6).active {
+    text-decoration: none;             
+    color: var(--neon-blue);
+    border-left: 2px solid var(--neon-green);
+    font-weight: bold;
+    background: rgba(10, 255, 0, 0.05);
+}
+
+        .toc-h1 { margin-left: 0; }
+        .toc-h2 { margin-left: 10px; }
+        .toc-h3 { margin-left: 20px; }
+        .toc-h4 { margin-left: 30px; }
+        .toc-h5 { margin-left: 40px; }
+        .toc-h6 { margin-left: 50px; }
+		
+
+        /* Posuvná dělicí čára */
+        .resizer {
+            width: 8px;
+            background: #222222;
+            cursor: col-resize;
+            user-select: none;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid #444;
+            border-right: 1px solid #444;			
+        }
+
+        .resizer:hover {
+             background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* Tlačítko na posuvníku */
+        .toggle-btn {
+            position: absolute;
+            width: 16px;
+            height: 30px;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555555;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            z-index: 10;
+            padding: 0;
+        }
+
+        .toggle-btn:hover {
+            background-color: #555555;
+        }
+
+        .right-panel {
+            flex: 1;
+            min-width: 100px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+			padding: 10px;
+			padding-top: 40px;			
+        }
+		
+
+/* MARKDOWN PRVKY */
+.right-panel h1, 
+.right-panel h2, 
+.right-panel h3, 
+.right-panel h4,
+.right-panel h5,
+.right-panel h6  { 
+    color: var(--neon-accent);
+    text-shadow: 0 0 3px var(--neon-accent); 
+    margin-top: 1.5em; 
+    border-bottom: 2px solid #333; 
+}
+.right-panel h1 { 
+    font-size: 2em; 
+    border-bottom: 2px solid var(--neon-accent); 
+    padding-bottom: 0.3em;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+.right-panel h2 {
+    font-size: 1.6em;
+    border-bottom: 1px solid var(--neon-accent);
+    padding-bottom: 0.2em;
+    margin-top: 0.9em;
+    margin-bottom: 0.4em;
+}
+
+.right-panel h3 {
+    font-size: 1.3em;
+    color: var(--neon-accent);
+    margin-top: 0.8em;
+    margin-bottom: 0.4em;
+}
+
+.right-panel h4 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-top: 0.7em;
+    margin-bottom: 0.3em;
+}
+
+.right-panel h5 {
+    font-size: 1em;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 0.6em;
+    margin-bottom: 0.3em;
+}
+
+.right-panel h6 {
+    font-size: 0.875em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+    margin-top: 0.5em;
+    margin-bottom: 0.2em;
+}
+
+.right-panel a { 
+    color: var(--neon-accent); 
+    text-decoration: none; 
+    border-bottom: 1px dashed var(--neon-accent); 
+    font-weight: bold; 
+    text-shadow: 0 0 2px var(--neon-accent); 
+}
+
+.right-panel a:hover { 
+    background: rgba(10, 255, 0, 0.1); 
+    color: #fff; 
+    text-shadow: 0 0 8px var(--neon-accent);
+    border-bottom: 1px solid var(--neon-accent); 
+}
+
+/* Kód */
+.right-panel code { 
+    color: var(--neon-blue); 
+    border-radius: 3px; 
+    background: var(--bg-color); 
+}
+
+.right-panel pre { 
+    background: var(--code-bg); 
+    border: 1px solid var(--neon-blue); 
+    padding: 15px; 
+    overflow-x: auto; 
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.right-panel .hljs { background: transparent !important; color: #ddd !important; }
+
+.right-panel pre code.hljs {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-weight: bold !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Citace */
+.right-panel blockquote { 
+    border-left: 4px solid var(--neon-blue); 
+    margin: 20px 0; 
+    padding: 10px 20px; 
+    color: #aaa; 
+    font-style: italic; 
+    background: rgba(0, 243, 255, 0.05); 
+}
+
+.right-panel img { max-width: 100%; border: 1px solid #333; padding: 5px; background: #111; }
+
+/* Seznamy */
+.right-panel ul { list-style-type: square; }
+.right-panel .task-list-item { list-style-type: none; }
+.right-panel .task-list-item input { margin-right: 10px; }
+
+/* CYBERPUNK TABULKY */
+.right-panel table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    margin: 25px 0; 
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.right-panel th, 
+.right-panel td { 
+    border: 1px solid var(--neon-blue); 
+    padding: 12px 15px; 
+    text-align: left; 
+}
+
+.right-panel th { 
+    background: rgba(0, 243, 255, 0.15); 
+    color: var(--neon-blue); 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    border-bottom: 2px solid var(--neon-blue);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.right-panel tr:hover {
+    background-color: rgba(0, 243, 255, 0.1);
+}
+
+.right-panel td code {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0;
+}

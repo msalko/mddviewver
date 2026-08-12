@@ -1,0 +1,138 @@
+       /* === CYBERPUNK THEME (BLUE EDITION) === */
+        :root {
+            --bg-color: #050505;
+            --panel-bg: #0a0a10;
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff0055;
+            --neon-green: #0aff00;
+            --text-main: #00f3ff;
+            --border-color: #333;
+        }
+
+        body { 
+            font-family: Monaco, Consolas, "Courier New", monospace; 
+            font-size: 18px !important;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 0; margin: 0; line-height: 1.6;
+            overflow-y: scroll;
+            overflow-x: scroll;
+        }
+
+        /* HORNÍ LIŠTA */
+        .top-header {
+            position: fixed; top: 0; left: 0; right: 0; height: 50px;
+            background-color: #000;
+            border-bottom: 2px solid var(--neon-blue);
+            display: flex; align-items: center; padding: 0 20px;
+            font-size: 1.2rem; font-weight: bold; 
+            color: var(--neon-blue);
+            text-transform: uppercase; letter-spacing: 2px; z-index: 100;
+            text-shadow: 0 0 5px var(--neon-blue);
+			border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        /* OBSAH */
+        .content-wrapper {
+            margin-top: 70px; padding: 20px; max-width: 1000px;
+            margin-left: auto; margin-right: auto;
+        }
+
+        h1, h2 { 
+            color: var(--neon-accent);
+            text-shadow: 0 0 3px var(--neon-accent); 
+            margin-top: 1.5em; 
+            border-bottom: 2px solid var(--neon-accent); 
+        }
+
+        /* FORMULÁŘ A VSTUPY */
+        .cyber-box {
+            background: var(--code-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);		
+
+			
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #000;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-accent);
+            font-family: inherit;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+
+        button {
+		    background: transparent;
+			padding: 4px 8px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 14px;	
+			display: block;
+			color: var(--text-main); 
+			text-decoration: none;
+			border: 1px solid transparent; 
+			margin-bottom: 2px;
+			font-size: 1.09rem;
+			font-weight: bold;
+			transition: all 0.2s;	
+		}
+
+        button:hover {
+			background: rgba(0, 243, 255, 0.1); 
+			border: 1px solid var(--neon-blue);
+			border-radius: 8px; 
+			box-shadow: inset 0 0 15px var(--neon-blue); 
+			color: var(--neon-blue);
+        }
+
+        a { 
+            color: var(--neon-accent); 
+            text-decoration: none; 
+            border-bottom: 1px dashed var(--neon-accent); 
+            font-weight: bold; 
+            text-shadow: 0 0 2px var(--neon-accent);            
+        }
+
+        a:hover { 
+            background: rgba(10, 255, 0, 0.1); 
+            color: #fff; 
+            text-shadow: 0 0 8px var(--neon-accent);
+            border-bottom: 1px solid var(--neon-accent);        
+        }
+
+        code { 
+            color: var(--neon-blue); 
+            padding: 2px 5px; 
+            background: #111; 
+        }
+		
+	.btn-group {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 8px; /* Mezera mezi tlačítky */
+		width: 100%;
+		justify-content: flex-end; /* Zarovná tlačítka vpravo */
+	}		
